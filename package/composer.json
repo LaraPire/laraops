@@ -1,0 +1,55 @@
+{
+    "name": "larapire/laraops",
+    "description": "All-in-one local toolkit for Laravel monitor manage master your stack",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "devops",
+        "docker",
+        "larapire",
+        "itashia",
+        "composer",
+        "artisan"
+    ],
+    "authors": [
+        {
+            "name": "Arshia Mohammadei",
+            "email": "itarrshia@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "LaraOps\\": "src/",
+            "LaraOps\\Livewire\\": "src/Livewire/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LaraOps\\Providers\\LaraOpsServiceProvider"
+            ],
+            "aliases": {
+                "LaraOps": "LaraOps\\Facades\\LaraOps"
+            }
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^11.0|^12.0",
+        "livewire/livewire": "^3.0",
+        "wireui/wireui": "^2.0",
+        "symfony/process": "^7.0|^8.0",
+        "blade-ui-kit/blade-icons": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "post-autoload-dump": [
+            "LaraOps\\Console\\InstallCommand::handle"
+        ]
+    }
+}
